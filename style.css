@@ -1,3 +1,31 @@
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("Fonts/ibm-plex-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("Fonts/ibm-plex-mono-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("Fonts/ibm-plex-mono-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("Fonts/ibm-plex-mono-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -417,6 +445,7 @@ h2 {
 
 .grid {
   display: grid;
+  align-items: start;
   grid-template-columns: minmax(0, 1fr);
   gap: 16px;
 }
@@ -454,25 +483,98 @@ h2 {
   display: block;
 }
 
+.shot img[hidden] {
+  display: none;
+}
+
+.photo-nav,
+.zoom-tools:not([hidden]) {
+  position: absolute;
+  bottom: 8px;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--color-pink);
+  color: var(--color-pink);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.photo-nav {
+  right: 8px;
+  background: color-mix(in srgb, var(--color-line) 78%, transparent);
+  color: var(--color-ink);
+}
+
+.photo-nav span {
+  font-weight: 700;
+}
+
+.zoom-tools:not([hidden]) {
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(13, 11, 12, 0.94);
+}
+
+.photo-nav button,
+.zoom-tools button {
+  background: transparent;
+  border: 0;
+  min-width: 40px;
+  height: 38px;
+  font-size: 1.2rem;
+}
+
+.zoom-tools [data-zoom="0"] {
+  width: 64px;
+  font-size: 0.9rem;
+}
+
+.photo-nav button:hover,
+.zoom-tools button:hover {
+  background: var(--color-panel);
+  color: var(--color-ink);
+}
+
 .zoom-btn {
   position: absolute;
   top: 8px;
   right: 8px;
   width: 28px;
   height: 28px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  --plus-size: 12px;
   background: rgba(16, 13, 16, 0.8);
-  border: 1px solid var(--color-line);
+  border: 2px solid var(--color-pink);
   color: var(--color-cyan);
-  font-size: 1.1rem;
-  line-height: 1;
+  font-size: 0;
   z-index: 2;
 }
 
+.zoom-btn::before,
+.zoom-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: var(--plus-size);
+  height: 2px;
+  background: currentColor;
+}
+
+.zoom-btn::after {
+  width: 2px;
+  height: var(--plus-size);
+}
+
+@media (max-width: 640px), (pointer: coarse) {
+  .zoom-btn {
+    width: 44px;
+    height: 44px;
+    --plus-size: 18px;
+  }
+}
+
 .zoom-btn:hover {
-  border-color: var(--color-cyan);
+  border-color: var(--color-ink);
   color: var(--color-pink);
 }
 
@@ -515,6 +617,35 @@ h2 {
 
 .shot.open .hint {
   color: var(--color-pink);
+}
+
+.like-btn {
+  float: right;
+  margin-left: 8px;
+  min-width: 56px;
+  padding: 5px 9px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  color: var(--color-muted);
+  background: var(--color-bg);
+  font-size: 0.9rem;
+}
+
+.like-btn:hover,
+.like-btn[aria-pressed="true"] {
+  border-color: var(--color-pink);
+  color: var(--color-pink);
+  background: #3a1f24;
+}
+
+.like-btn:disabled {
+  cursor: wait;
+}
+
+.like-error:not(:empty) {
+  display: block;
+  color: var(--color-pink);
+  font-size: 0.75rem;
 }
 
 /* socials */
@@ -653,6 +784,12 @@ footer.foot {
   width: 100%;
 }
 
+footer .visitors:not([hidden]) {
+  display: inline-block;
+  margin-inline: 8px;
+  color: var(--color-pink);
+}
+
 /* lightbox */
 
 .lightbox {
@@ -696,7 +833,27 @@ footer.foot {
   object-fit: contain;
 }
 
+.lightbox-frame:has(img) {
+  overflow: hidden;
+  padding: 0;
+  touch-action: none;
+}
+
+.lightbox-frame img {
+  max-height: calc(100dvh - 128px);
+  user-select: none;
+}
+
+.lightbox-frame img.enlarged {
+  cursor: grab;
+}
+
+.lightbox-frame img.enlarged:active {
+  cursor: grabbing;
+}
+
 .lightbox-close {
+  z-index: 1;
   position: absolute;
   top: 16px;
   right: 20px;
@@ -776,4 +933,72 @@ a.link:hover,
 
 html {
   scrollbar-color: #3d3235 #0d0b0c;
+}
+
+/* Visitor preferences */
+.privacy-links {
+  margin-top: 10px;
+}
+
+#visit-choice a,
+.privacy-links a,
+.privacy-page a,
+#privacy-settings {
+  color: var(--color-pink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#privacy-settings {
+  margin-left: 12px;
+  background: transparent;
+  border: 0;
+  padding: 6px 0;
+}
+
+#visit-choice {
+  max-width: 520px;
+  margin: 14px auto 0;
+  text-align: center;
+  padding: 14px;
+  border: 1px solid var(--color-line);
+  background: var(--color-panel);
+  font-size: 0.83rem;
+  line-height: 1.55;
+}
+
+.wrap > #visit-choice {
+  margin: -24px auto 24px;
+  border-top: 2px solid var(--color-pink);
+}
+
+#visit-choice button {
+  min-width: 100px;
+  margin: 10px 3px 0;
+  padding: 8px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-pink);
+  color: var(--color-pink);
+}
+
+#visit-choice button:hover {
+  background: #3a1f24;
+}
+
+.privacy-page {
+  max-width: 720px;
+  margin: auto;
+  padding: 40px 20px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.privacy-page h1,
+.privacy-page h2 {
+  margin: 24px 0 8px;
+  color: var(--color-pink);
+}
+
+.privacy-page h2 {
+  font-size: 1.1rem;
 }

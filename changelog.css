@@ -1,0 +1,178 @@
+.log {
+  max-width: 800px;
+  margin: auto;
+  padding: 38px 20px 80px;
+  line-height: 1.65;
+}
+
+.log a, dialog a {
+  color: var(--color-pink);
+  text-underline-offset: 4px;
+}
+
+.log a:hover, dialog a:hover {
+  color: var(--color-ink);
+}
+
+.log h1 {
+  margin: 24px 0 6px;
+  color: var(--color-pink);
+  font-size: clamp(2rem, 7vw, 3rem);
+}
+
+.log > p, .log article, .tools {
+  font-size: 0.9rem;
+}
+
+.log > p, .log nav time, .log .commit, .tools {
+  color: var(--color-muted);
+}
+
+.shortcut {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 0.85rem;
+}
+
+.log section {
+  margin-top: 36px;
+}
+
+.log h2 {
+  color: var(--color-pink);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.log article {
+  padding: 14px 0 14px 18px;
+  border-left: 1px solid var(--color-line);
+  scroll-margin-top: 16px;
+}
+
+.log article:target {
+  border-color: var(--color-pink);
+  background: var(--color-panel);
+  padding-right: 12px;
+}
+
+.log nav, .tools, dialog header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+
+.log nav {
+  margin-top: 6px;
+  font-size: 0.8rem;
+}
+
+.log nav a {
+  padding: 4px 0;
+}
+
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+dialog {
+  margin: auto;
+  width: min(1050px, 96vw);
+  height: 92dvh;
+  max-height: 96dvh;
+  border: 1px solid var(--color-pink);
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog::backdrop {
+  background: rgba(8, 6, 7, 0.9);
+}
+
+dialog header, .tools {
+  padding: 8px 14px;
+  background: var(--color-panel);
+}
+
+dialog header {
+  justify-content: space-between;
+}
+
+dialog h2 {
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+dialog button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-line);
+  color: var(--color-pink);
+  font-size: 1.4rem;
+  background: var(--color-bg);
+}
+
+.tools {
+  border-bottom: 1px solid var(--color-line);
+  font-size: 0.8rem;
+}
+
+.tools input {
+  accent-color: var(--color-pink);
+}
+
+pre {
+  overflow: auto;
+  padding: 16px;
+  tab-size: 2;
+  flex: 1;
+  font: 0.84rem/1.65 var(--font-mono);
+}
+
+code {
+  font: inherit;
+}
+
+pre.wrap-lines {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.screenshots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+  margin: 16px 0;
+  font-size: 0.8rem;
+}
+
+.screenshots img {
+  display: block;
+  width: 100%;
+  margin-bottom: 6px;
+  border: 1px solid var(--color-line);
+}
+
+.screenshots a:is(:hover, :focus-visible) img {
+  border-color: var(--color-pink);
+}
+
+.log article ul {
+  list-style: disc;
+  padding-left: 1.3em;
+}
+
+.log article li {
+  margin-top: 8px;
+}
+
+.log article li::marker {
+  color: var(--color-pink);
+}
